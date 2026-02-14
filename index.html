@@ -1,0 +1,448 @@
+<!DOCTYPE html>  <html lang="es">    <head>    
+<meta charset="UTF-8">    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">    
+<title>Para ti 💗</title>  <style>    
+*{margin:0;padding:0;box-sizing:border-box}    html,body{
+width:100%;
+  height:100%;
+font-family:'Segoe UI',Tahoma,Verdana,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#667eea,#764ba2);
+overflow:hidden;
+color:white;
+}
+
+/* ===== PANTALLAS ===== */
+.pantalla{
+position:fixed;
+inset:0;
+display:none;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+}
+.activa{display:flex}
+
+/* ===== LOGIN ===== */
+.login-container{
+background:rgba(255,255,255,.95);
+border-radius:30px;
+padding:50px;
+width:90%;
+max-width:450px;
+box-shadow:0 30px 60px rgba(0,0,0,.3);
+}
+
+.login-header{text-align:center;margin-bottom:40px}
+.login-header h1{color:#333;font-size:32px}
+.login-header p{color:#888;font-size:14px}
+.login-header .emoji{font-size:48px}
+
+.form-group{margin-bottom:25px}
+.form-group label{color:#333;font-weight:600}
+.form-group input{
+width:100%;
+padding:14px 18px;
+border-radius:12px;
+border:2px solid #e0e0e0;
+}
+
+.error-message{
+color:#e74c3c;
+font-size:13px;
+display:none;
+}
+
+.form-group.error input{border-color:#e74c3c}
+.form-group.error .error-message{display:block}
+
+.btn-login{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:linear-gradient(135deg,#667eea,#764ba2);
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+/* ===== CARGA ===== */
+#pantallaCarga{
+background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.loader{
+width:60px;
+height:60px;
+border:6px solid rgba(255,255,255,.3);
+border-top:6px solid white;
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin-bottom:20px;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== ENCUESTA ===== */
+#pantallaEncuesta{
+text-align:center;
+transition:background 1s ease;
+}
+
+#pantallaEncuesta h2{
+margin-bottom:20px;
+font-size:22px;
+padding:0 20px;
+}
+
+#pantallaEncuesta input{
+padding:12px;
+width:80%;
+max-width:320px;
+border-radius:12px;
+border:none;
+font-size:16px;
+margin-bottom:20px;
+}
+
+#pantallaEncuesta button{
+padding:12px 30px;
+border:none;
+border-radius:12px;
+background:#0a3cff;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+/* ===== WHATSAPP ===== */
+#pantalla2{
+background:linear-gradient(180deg,#0a3cff,#6ec6ff);
+}
+
+.notificacion{
+background:#eaf6ff;
+color:#000;
+width:90%;
+max-width:360px;
+border-radius:12px;
+padding:12px;
+display:flex;
+gap:10px;
+box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+
+.notificacion img{
+width:45px;
+height:45px;
+border-radius:50%;
+}
+
+.botones button{
+font-size:18px;
+margin:10px;
+padding:10px 25px;
+border-radius:10px;
+border:none;
+}
+
+#si{background:#0a3cff;color:white}
+#no{background:#999;color:white}
+
+
+/* ===== FINAL ===== */
+#escena{
+background:linear-gradient(180deg,#1e3cff,#87cefa);
+}
+
+#contador{
+font-size:26px;
+background:rgba(255,255,255,.2);
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.petalo{
+position:absolute;
+top:-50px;
+animation:caer linear infinite;
+}
+@keyframes caer{
+to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+  #burbujaPerfil{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+animation:pop .5s ease;
+}
+
+@keyframes pop{
+from{transform:scale(0);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+</style>  </head>  <body>  <!-- LOGIN -->  <div class="pantalla activa" id="pantalla1">
+
+  <div class="login-container">    
+    <div class="login-header">    
+      <div class="emoji">💗</div>    
+      <h1>Holi, mi amor 💕</h1>    
+      <p>Antes de ingresar…<br>confirma estos recuerdos ✨</p>    
+    </div>  <form id="loginForm">    
+  <div class="form-group" id="usuarioGroup">    
+    <label>Usuario</label>    
+    <input id="usuario" type="text">
+    <div class="error-message">Piensa bien amor 😉</div>    
+  </div>      <div class="form-group" id="fechaGroup">    
+    <label>Fecha Importante</label>    
+<input id="fecha" type="text">
+    <div class="error-message">Piensa bien amor 😉</div>    
+  </div>      <div class="form-group" id="citaGroup">    
+    <label>Primera cita (Para mi fue una cita)</label>    
+<input id="primeraCita" type="text">  
+    <div class="error-message">Piensa bien amor 😉</div>    
+  </div>    <button type="submit" class="btn-login">Iniciar Sesión 💗</button>
+
+</form>    </div>    
+</div>  <!-- CARGA -->  <div class="pantalla" id="pantallaCarga">    
+  <div class="loader"></div>    
+  <p>Cargando nuestra historia… 💗</p>    
+</div>  <!-- ENCUESTA -->  <div class="pantalla" id="pantallaEncuesta">    
+  <h2 id="preguntaTexto"></h2>    
+  <input id="respuestaInput" placeholder="Escribe tu respuesta aquí 💗">    
+  <button id="btnResponder">Continuar</button>    
+</div>  <!-- WHATSAPP -->  <div class="pantalla" id="pantalla2">
+
+  <div id="whatsappCarga">
+    <div class="loader"></div>
+    <p>Abriendo chat… 💬</p>
+  </div>
+
+  <div id="burbujaPerfil" style="display:none;cursor:pointer;">
+    <img src="foto.jpg" style="width:70px;height:70px;border-radius:50%;">
+    <p>Tienes un nuevo mensaje 💗</p>
+  </div>
+
+  <div id="mensajeWhats" style="display:none;">
+    <div class="notificacion">
+      <img src="foto.jpg">
+      <div>
+        <strong>Mi amor</strong><br>
+        ¿Seguimos escribiendo nuestra historia?
+      </div>
+    </div>
+
+    <div class="botones">
+      <button id="si">Sí</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+  </div><!-- cierre pantalla2-->
+  
+  <div class="pantalla" id="escena">    
+  <h1>Desde que estamos juntos 💗</h1>    
+  <div id="contador"></div>    
+</div>
+
+  <!-- FINAL -->    <script>    
+const USUARIO="Danna Parra";    
+const FECHA="04/10/2024";    
+const CITA="English Day";     
+const loginForm = document.getElementById("loginForm");
+const usuarioGroup = document.getElementById("usuarioGroup");
+const fechaGroup = document.getElementById("fechaGroup");
+const citaGroup = document.getElementById("citaGroup");
+
+const usuario = document.getElementById("usuario");
+const fecha = document.getElementById("fecha");
+const primeraCita = document.getElementById("primeraCita");
+
+const preguntaTexto = document.getElementById("preguntaTexto");
+const respuestaInput = document.getElementById("respuestaInput");
+const btnResponder = document.getElementById("btnResponder");
+
+const pantallaEncuesta = document.getElementById("pantallaEncuesta");
+
+const siBtn = document.getElementById("si");
+const noBtn = document.getElementById("no");
+const whatsappCarga = document.getElementById("whatsappCarga");
+const burbujaPerfil = document.getElementById("burbujaPerfil");
+const mensajeWhats = document.getElementById("mensajeWhats");
+  burbujaPerfil.onclick = () => {
+  burbujaPerfil.style.display = "none";
+  mensajeWhats.style.display = "block";
+};
+
+const contadorEl = document.getElementById("contador"); /* LOGIN */
+loginForm.onsubmit=e=>{
+e.preventDefault();
+usuarioGroup.classList.remove("error");
+fechaGroup.classList.remove("error");
+citaGroup.classList.remove("error");
+
+let ok=true;
+if(usuario.value!==USUARIO){usuarioGroup.classList.add("error");ok=false}
+if(fecha.value!==FECHA){fechaGroup.classList.add("error");ok=false}
+if(primeraCita.value!==CITA){citaGroup.classList.add("error");ok=false}
+
+if(ok) iniciarEncuesta();
+};
+
+/* ENCUESTA */
+const preguntas = [
+"¿Cuando piensas en nosotros, ¿qué emoción es la primera que nace en tu corazón y por qué?",
+"¿En qué momentos conmigo te has sentido más amada, segura y en paz?",
+"¿Hay algo que a veces sientes y no siempre sabes cómo decirme, pero te gustaría que yo entendiera mejor?",
+"¿Qué cosas de mí te hacen sentir orgullo de la relación que estamos construyendo?",
+"¿En qué áreas sientes que hemos crecido más como pareja durante estos 16 meses?",
+"¿Qué crees que podríamos mejorar para amarnos de una manera aún más sana y bonita?",
+"Cuando discutimos o tenemos desacuerdos, ¿qué te ayudaría a sentirte más escuchada y comprendida?",
+"¿Qué significa para ti sentirte emocionalmente conectada conmigo?",
+"¿Qué cosas pequeñas o grandes puedo hacer para cuidar mejor tu corazón?",
+"En nuestra intimidad física, ¿qué te hace sentir más cómoda, respetada y amada? 💗",
+"¿Sientes que hay algo para lo que tú y yo no estemos listos para hablar?",
+"¿Cómo sientes nuestra conexión espiritual como pareja y qué te gustaría que fortaleciéramos juntos delante de Dios?",
+"¿Hay algún sueño, anhelo o temor que tengas para nuestro futuro y que quieras compartir conmigo hoy?",
+"¿De qué manera sientes que Dios ha estado presente en nuestra relación durante este tiempo?",
+"Si pudieras describir lo que somos en una palabra hoy, ¿cuál sería y por qué?",
+"Hoy celebramos 16 meses caminando juntos, aprendiendo a amarnos, a crecer y a poner a Dios en nuestra relacion. ¿Te gustaría que sigamos escribiendo esta historia juntos y celebrar muchos meses y mushos años más, de la mano, llevando nuestros problemas juntos y con mushisisisisisiisisisismo amor?"
+];
+const fondos = [
+  "linear-gradient(135deg,#667eea,#764ba2)",
+  "linear-gradient(135deg,#ff758c,#ff7eb3)",
+  "linear-gradient(135deg,#43cea2,#185a9d)",
+  "linear-gradient(135deg,#ff9966,#ff5e62)"
+];
+
+let i=0;
+
+function iniciarEncuesta(){
+cambiar("pantalla1","pantallaEncuesta");
+mostrarPregunta();
+}
+
+function mostrarPregunta(){
+preguntaTexto.textContent=preguntas[i];
+respuestaInput.value="";
+pantallaEncuesta.style.background=fondos[i % fondos.length];
+}
+
+btnResponder.onclick=()=>{
+if(!respuestaInput.value.trim())return;
+  // GUARDAR RESPUESTAS (OCULTO 🤫)
+let respuestas = JSON.parse(localStorage.getItem("respuestas_secretas")) || [];
+
+respuestas.push({
+  pregunta: preguntas[i],
+  respuesta: respuestaInput.value,
+  fecha: new Date().toLocaleString()
+});
+
+localStorage.setItem("respuestas_secretas", JSON.stringify(respuestas));
+cambiar("pantallaEncuesta","pantallaCarga");
+setTimeout(()=>{
+i++;
+if(i<preguntas.length){
+cambiar("pantallaCarga","pantallaEncuesta");
+mostrarPregunta();
+}else{
+cambiar("pantallaCarga","pantalla2");
+  whatsappCarga.style.display = "Flex";
+  burbujaPerfil.style.display = "none";
+  mensajeWhats.style.display = "none";
+
+setTimeout(()=>{
+  whatsappCarga.style.display="none";
+  burbujaPerfil.style.display="flex";
+},1500);
+}
+},1200);
+};
+
+/* SI / NO */
+let escalaSi = 1;
+let escalaNo = 1;
+
+noBtn.onclick = () => {
+  escalaSi += 0.25;
+  escalaNo -= 0.15;
+  siBtn.style.transform = `scale(${escalaSi})`;
+  noBtn.style.transform = `scale(${escalaNo})`;
+};
+
+siBtn.onclick = () => {
+  cambiar("pantalla2", "escena");
+  contador();
+  petalos();
+};
+
+/* UTIL */
+function cambiar(a,b){
+document.getElementById(a).classList.remove("activa");
+document.getElementById(b).classList.add("activa");
+}
+
+const inicio=new Date(2024,9,4);
+function contador(){
+  setInterval(()=>{
+    const d = new Date() - inicio;
+    contadorEl.innerHTML = `
+      ${Math.floor(d/86400000)} días 
+      ${Math.floor(d/3600000)%24}h 
+      ${Math.floor(d/60000)%60}m 
+      ${Math.floor(d/1000)%60}s
+    `;
+  },1000);
+}
+
+function petalos(){
+setInterval(()=>{
+const p=document.createElement("div");
+p.className="petalo";
+p.innerHTML="💗";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=5+Math.random()*5+"s";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),10000);
+},300);
+}
+  // ACCESO SECRETO CON 5 TOQUES 
+let toques = 0;
+let temporizador;
+
+pantallaEncuesta.addEventListener("click", () => {
+  toques++;
+
+  clearTimeout(temporizador);
+  temporizador = setTimeout(() => {
+    toques = 0;
+  }, 1200);
+
+  if (toques === 5) {
+    mostrarRespuestasSecretas();
+    toques = 0;
+  }
+});
+
+function mostrarRespuestasSecretas(){
+  const data = JSON.parse(localStorage.getItem("respuestas_secretas")) || [];
+
+  let texto = "💗 RESPUESTAS GUARDADAS 💗\n\n";
+
+  data.forEach((r, i) => {
+    texto += `${i+1}. ${r.pregunta}\n`;
+    texto += `💬 ${r.respuesta}\n`;
+    texto += `🕒 ${r.fecha}\n\n`;
+  });
+
+  alert(texto);
+}
+
+</script>  </body>
+
+</html>
